@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kolam Kita · Uji Gitara</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1090px;padding:24px 5vw 60px;background:#f9f7ef;color:#14362f;font:16px/1.5 system-ui;--gitara-accent:#f9b788}header,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid #bac8bd}a{color:inherit;text-underline-offset:4px}header b,small{font:600 12px monospace;letter-spacing:.08em;text-transform:uppercase}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,32%);gap:5%;align-items:start}h1{font:normal clamp(48px,8vw,94px)/1 Georgia;letter-spacing:-.06em;margin:10px 0}h2{font-size:18px;margin:0 0 10px}p{margin:8px 0 18px}aside{border-top:3px solid #15372f;padding-top:16px;font-size:15px}aside label{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #ccd5cd}input{width:20px;height:20px;accent-color:#14544a}button{font:inherit;padding:10px 14px;border:1px solid;border-radius:8px;background:none;color:inherit;cursor:pointer;margin:14px 0}summary{cursor:pointer;font-weight:600;padding:7px 0}footer{margin-top:40px;border-top:1px solid #bac8bd;border-bottom:none;font-size:14px}.hero{display:flex;justify-content:space-between;align-items:center;margin:26px 0 34px}.hero svg{width:26%;max-width:220px}#catalog{min-width:0}#menus{overflow-wrap:anywhere}#switch:empty{display:none}@media(max-width:710px){main{display:flex;flex-direction:column;gap:20px}aside,#catalog{width:100%}aside{order:-1}.hero svg{width:24%}.hero{margin:24px 0}body{padding-top:10px}}
+</style>
+<header><b>Gitara / Uji 01</b><a href="https://gitaracms.github.io/">Buka Studio ↗</a></header>
+<div class="hero"><div><small>Katalog pakan koi</small><h1>Kolam Kita</h1>Data simulasi · Pengiriman dinonaktifkan</div>
+<svg viewBox="0 0 200 148" aria-hidden="true"><circle cx="99" cy="74" r="71" fill="#e5ece2"/><g fill="none" stroke="#8ab0a5"><ellipse cx="96" cy="75" rx="93" ry="38"/><ellipse cx="96" cy="75" rx="77" ry="29"/></g><g transform="rotate(-27 100 74)"><path fill="#123d36" d="M54 75Q12 45 8 50L21 75 8 100Q26 102 54 75M80 68Q86 30 123 27L113 63V90L122 122Q84 115 80 68"/><path d="M40 75Q117 24 165 58Q189 75 165 92Q111 122 40 75" fill="#fffef5" stroke="#14362f" stroke-width="2"/><path fill="#e6542f" d="M126 48Q155 45 168 63Q146 90 130 75T126 48M70 59Q96 60 101 85L95 96Q70 89 57 82Z"/><circle cx="162" cy="68" r="4"/><circle cx="162" cy="82" r="4"/></g></svg></div>
+<main><div id="catalog">Memuat katalog…</div>
+<aside><details id="controls"><summary>Uji fitur website</summary><p>Perubahan hanya di tab ini. Mengganti fitur akan mengosongkan pilihan produk.</p><div id="switch"></div><button id="reset">Pulihkan dari repo</button><h2>Menu sesuai skema</h2><div id="menus"></div></details></aside></main>
+<footer><a href="https://github.com/testing-gitara/testing-gitara.github.io">Repo pengujian ↗</a><a href="https://gitaracms.github.io/panduan.html#forms">Panduan Gitara ↗</a></footer>
+<script type="module">
+import {mountGitara,resolveSchema} from './gitara-forms.js';
+const $=id=>document.getElementById(id),host=$('catalog');
+$('controls').open=matchMedia('(min-width:711px)').matches;
+async function read(path){
+ const r=await fetch(path,{cache:'no-store'});
+ if(!r.ok)throw Error(path);
+ return r.json();
+}
+async function start(){
+ const raw=await read('data/schema.json'),schema=structuredClone(raw);
+ const data={schema};
+ for(const c of schema.collections) data[c.id==='gitara'?'config':c.id]=await read(c.file);
+ host.textContent='';
+ async function render(){
+  const menu=$('menus');
+  menu.replaceChildren();
+  for(const c of resolveSchema(schema).collections){
+   const d=document.createElement('details'),summary=document.createElement('summary');
+   summary.textContent=c.label;d.append(summary,c.fields.map(f=>f.label).join(' · '));menu.append(d);
+  }
+  await mountGitara(host,{data});
+  const root=host.shadowRoot;
+  function lock(){
+   for(const a of root.querySelectorAll('a[href]')){
+    a.removeAttribute('href');a.textContent+=' · simulasi';a.setAttribute('aria-disabled','true');
+   }
+  }
+  lock();root.querySelector('form')?.addEventListener('submit',lock);
+  const style=document.createElement('style');
+  style.textContent='article,form{background:#fffef9;border:1px solid #b8c9be;padding:20px}article strong{font:normal 32px Georgia}article button{background:#15443b;color:white}article output{font-weight:650}nav a{font-size:14px}a[aria-disabled]{cursor:default}';
+  root.append(style);
+  if(!root.querySelector('article,form,nav'))root.append('Tidak ada fitur yang ditampilkan.');
+ }
+ for(const [key,name] of Object.entries({products:'Produk',stock:'Stok',price:'Harga',variants:'Varian',cart:'Keranjang',forms:'Formulir',whatsappOrder:'WhatsApp',emailOrder:'Email'})){
+  const label=document.createElement('label'),input=document.createElement('input');
+  input.type='checkbox';input.checked=schema.features[key]!==false;
+  input.onchange=()=>{schema.features[key]=input.checked;render()};
+  label.append(name,input);$('switch').append(label);
+ }
+ $('reset').onclick=()=>location.reload();
+ await render();
+}
+start().catch(e=>{host.textContent='Gagal memuat katalog. Periksa data repo.';console.error(e)});
+</script></html>

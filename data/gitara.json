@@ -1,0 +1,28 @@
+{
+  "name": "Kolam Kita",
+  "channels": [
+    {
+      "label": "Admin demo",
+      "type": "WhatsApp",
+      "target": "12025550123"
+    },
+    {
+      "label": "Email demo",
+      "type": "Email",
+      "target": "test@example.org"
+    }
+  ],
+  "enabled": true,
+  "button": "Pesan produk",
+  "fields": [
+    {
+      "label": "Catatan pesanan",
+      "type": "textarea",
+      "required": false
+    }
+  ],
+  "template": "Halo {store_name},\nPesan produk\n{items}\nTotal: {total}\n{weight}\n{fields}\n{product_url}",
+  "cart": true,
+  "currency": "IDR",
+  "minimum": 1
+}

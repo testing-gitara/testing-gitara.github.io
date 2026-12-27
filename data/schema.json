@@ -1,0 +1,327 @@
+{
+  "version": "1.0",
+  "collections": [
+    {
+      "id": "products",
+      "label": "Produk",
+      "type": "list",
+      "file": "data/products.json",
+      "itemLabel": "title",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Judul",
+          "type": "text"
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "type": "text"
+        },
+        {
+          "key": "price",
+          "label": "Harga",
+          "type": "currency"
+        },
+        {
+          "key": "description",
+          "label": "Deskripsi",
+          "type": "richtext"
+        },
+        {
+          "key": "photos",
+          "label": "Galeri",
+          "type": "gallery"
+        },
+        {
+          "key": "link",
+          "label": "Tautan",
+          "type": "url"
+        },
+        {
+          "key": "sku",
+          "label": "Kode produk",
+          "type": "text"
+        },
+        {
+          "key": "salePrice",
+          "label": "Harga promo",
+          "type": "currency"
+        },
+        {
+          "key": "stock",
+          "label": "Stok display",
+          "type": "number"
+        },
+        {
+          "key": "minimum",
+          "label": "Minimal pembelian",
+          "type": "number"
+        },
+        {
+          "key": "status",
+          "label": "Ketersediaan",
+          "type": "select",
+          "options": [
+            "Tersedia",
+            "Terbatas",
+            "Habis",
+            "Pre-order"
+          ]
+        },
+        {
+          "key": "featured",
+          "label": "Unggulan",
+          "type": "boolean"
+        },
+        {
+          "key": "variants",
+          "label": "Varian",
+          "type": "repeater",
+          "fields": [
+            {
+              "key": "name",
+              "label": "Nama / ukuran",
+              "type": "text"
+            },
+            {
+              "key": "price",
+              "label": "Harga varian",
+              "type": "currency"
+            },
+            {
+              "key": "stock",
+              "label": "Stok display",
+              "type": "number"
+            },
+            {
+              "key": "weight",
+              "label": "Berat (g)",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "key": "brand",
+          "label": "Merek",
+          "type": "text"
+        },
+        {
+          "key": "weight",
+          "label": "Berat (g)",
+          "type": "number"
+        },
+        {
+          "key": "bulkPrice",
+          "label": "Harga grosir per unit",
+          "type": "currency"
+        },
+        {
+          "key": "bulkMin",
+          "label": "Jumlah minimum grosir",
+          "type": "number"
+        },
+        {
+          "key": "specs",
+          "label": "Spesifikasi",
+          "type": "repeater",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Atribut",
+              "type": "text"
+            },
+            {
+              "key": "value",
+              "label": "Nilai",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "video",
+          "label": "URL video",
+          "type": "url"
+        },
+        {
+          "key": "links",
+          "label": "Tautan eksternal",
+          "type": "repeater",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Platform",
+              "type": "text"
+            },
+            {
+              "key": "url",
+              "label": "URL",
+              "type": "url"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gitara",
+      "label": "Kontak & Formulir",
+      "type": "single",
+      "file": "data/gitara.json",
+      "itemLabel": "name",
+      "fields": [
+        {
+          "key": "name",
+          "label": "Nama publik",
+          "type": "text"
+        },
+        {
+          "key": "channels",
+          "label": "Kontak & media sosial",
+          "type": "repeater",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Nama admin / platform",
+              "type": "text"
+            },
+            {
+              "key": "type",
+              "label": "Kanal",
+              "type": "select",
+              "options": [
+                "WhatsApp",
+                "Email",
+                "Telepon",
+                "Instagram",
+                "Facebook",
+                "TikTok",
+                "Telegram",
+                "LinkedIn",
+                "Marketplace",
+                "GitHub",
+                "Custom"
+              ]
+            },
+            {
+              "key": "target",
+              "label": "Nomor internasional, email, atau URL HTTPS",
+              "type": "text"
+            },
+            {
+              "key": "icon",
+              "label": "Ikon atau emoji",
+              "type": "text"
+            },
+            {
+              "key": "primary",
+              "label": "Kontak utama",
+              "type": "boolean"
+            },
+            {
+              "key": "hidden",
+              "label": "Sembunyikan",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "key": "enabled",
+          "label": "Aktifkan formulir",
+          "type": "boolean"
+        },
+        {
+          "key": "button",
+          "label": "Teks tombol",
+          "type": "text"
+        },
+        {
+          "key": "fields",
+          "label": "Kolom pengunjung",
+          "type": "repeater",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Label",
+              "type": "text"
+            },
+            {
+              "key": "type",
+              "label": "Input",
+              "type": "select",
+              "options": [
+                "text",
+                "textarea",
+                "select",
+                "number",
+                "date",
+                "time"
+              ]
+            },
+            {
+              "key": "placeholder",
+              "label": "Petunjuk",
+              "type": "text"
+            },
+            {
+              "key": "options",
+              "label": "Pilihan, pisahkan dengan koma",
+              "type": "text"
+            },
+            {
+              "key": "required",
+              "label": "Wajib diisi",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "key": "template",
+          "label": "Template pesan • {store_name} {items} {total} {weight} {fields} {product_url} {notes} {branch}",
+          "type": "textarea"
+        },
+        {
+          "key": "cart",
+          "label": "Keranjang sementara",
+          "type": "boolean"
+        },
+        {
+          "key": "currency",
+          "label": "Mata uang",
+          "type": "select",
+          "options": [
+            "IDR",
+            "USD",
+            "MYR",
+            "SGD"
+          ]
+        },
+        {
+          "key": "minimum",
+          "label": "Minimal jumlah pesanan",
+          "type": "number"
+        }
+      ]
+    }
+  ],
+  "gitara": {
+    "preset": "catalog",
+    "source": "products",
+    "config": "data/gitara.json"
+  },
+  "features": {
+    "products": true,
+    "gitara": true,
+    "price": true,
+    "stock": false,
+    "variants": true,
+    "cart": false,
+    "weight": true,
+    "search": true,
+    "forms": true,
+    "contacts": true,
+    "whatsappOrder": true,
+    "emailOrder": true,
+    "video": false,
+    "links": false
+  }
+}

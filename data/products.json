@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Growth 01",
+    "category": "Pertumbuhan",
+    "price": 150000,
+    "salePrice": 135000,
+    "bulkPrice": 120000,
+    "bulkMin": 5,
+    "stock": 12,
+    "description": "Pilih ukuran pelet untuk kemasan 1 kg.",
+    "variants": [
+      {
+        "name": "3 mm · 1 kg",
+        "stock": 8,
+        "weight": 1000
+      },
+      {
+        "name": "5 mm · 1 kg",
+        "stock": 4,
+        "weight": 1000
+      }
+    ]
+  },
+  {
+    "title": "Color 02",
+    "category": "Warna",
+    "price": 95000,
+    "stock": 6,
+    "weight": 500,
+    "description": "Pelet 3 mm · kemasan 500 g."
+  }
+]

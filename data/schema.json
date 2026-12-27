@@ -301,6 +301,41 @@
           "type": "number"
         }
       ]
+    },
+    {
+      "id": "page_ad9c4363970e6dac",
+      "label": "Galeri acara",
+      "route": "/gallery/event",
+      "type": "single",
+      "file": "data/page_ad9c4363970e6dac.json",
+      "fields": [
+        {
+          "label": "Keterangan",
+          "discovered": true,
+          "key": "keterangan",
+          "type": "text"
+        },
+        {
+          "label": "Judul",
+          "discovered": true,
+          "key": "judul",
+          "type": "text"
+        },
+        {
+          "label": "Gambar acara",
+          "type": "image",
+          "discovered": true,
+          "key": "img_1rkl9rz"
+        },
+        {
+          "label": "Cerita",
+          "type": "text",
+          "discovered": true,
+          "key": "cerita"
+        }
+      ],
+      "source": "gallery/event/index.html",
+      "generatedBy": "gitara-sync"
     }
   ],
   "gitara": {

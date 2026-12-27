@@ -1,7 +1,7 @@
 [
   {
     "title": "Growth 01",
-    "category": "Pertumbuhan",
+    "category": "Pertumbuhan koi",
     "price": 150000,
     "salePrice": 135000,
     "bulkPrice": 120000,
@@ -19,7 +19,16 @@
         "stock": 4,
         "weight": 1000
       }
-    ]
+    ],
+    "photos": [],
+    "link": "",
+    "sku": "",
+    "minimum": "",
+    "status": "",
+    "featured": false,
+    "brand": "",
+    "weight": "",
+    "specs": []
   },
   {
     "title": "Color 02",

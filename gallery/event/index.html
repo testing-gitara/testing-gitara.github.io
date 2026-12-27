@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Galeri acara · Kolam Kita</title>
+<style>
+body{background:#f9f7ef;color:#14362f;margin:0 auto;max-width:960px;padding:28px 6vw 72px;font:16px/1.6 system-ui}a{color:inherit;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:15px;justify-content:space-between;border-bottom:1px solid #14362f44;padding-bottom:16px}main{margin:56px 0 26px}small{font:600 12px monospace;letter-spacing:.09em}h1{font:normal clamp(46px,8vw,90px)/1 Georgia;letter-spacing:-.055em;margin:18px 0 30px}img{display:block;width:100%;height:auto;border-radius:15px}p{max-width:60ch;font-size:clamp(17px,2vw,21px)}footer{font-size:14px;border-top:1px solid #14362f44;padding-top:18px}
+</style>
+<nav><a href="/">← Katalog Kolam Kita</a><small>GITARA / UJI 02</small></nav>
+<main data-gitara-page="/gallery/event" data-gitara-title="Galeri acara">
+<small data-gitara="keterangan">GALERI / ACARA KOMUNITAS</small>
+<h1 data-gitara="judul">Bertemu di tepi kolam</h1>
+<img src="kolam.svg" alt="Ilustrasi ikan koi di kolam" data-gitara-label="Gambar acara">
+<p data-gitara="cerita" data-gitara-type="text">Contoh halaman acara komunitas koi. Judul, ilustrasi, dan cerita ini dapat diganti melalui Gitara Studio.</p>
+</main>
+<footer id="status">Memuat konten halaman…</footer>
+<script type="module">
+import {mountPage} from '../../gitara-pages.js';
+const status=document.getElementById('status');
+try{status.textContent=await mountPage()?'Terhubung ke Gitara · /gallery/event':'Menampilkan konten bawaan.'}
+catch{status.textContent='Konten repo belum tersedia. Menampilkan konten bawaan.'}
+</script></html>

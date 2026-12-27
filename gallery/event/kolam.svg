@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420">
+<rect width="960" height="420" fill="#164a45"/>
+<defs>
+<g id="fish">
+<path d="M-88 0Q-130 -50 -183 -43L-149 -4 -177 45Q-116 39 -88 0M0 8Q3 62 59 78L49 25M-7 -5Q1 -60 51 -73L43 -29" fill="#efbd86"/>
+<path d="M-109 0C-22 -21 11 -73 102 -41Q171 0 99 44C40 70 -3 31 -109 0" fill="#fcf3dc"/>
+<path d="M35 -48Q95 -56 113 -32Q75 -7 48 -18ZM-38 -24Q36 -24 9 40L-40 21ZM74 49Q61 15 110 19L111 34Z" fill="#e9693d"/>
+<circle cx="114" cy="-15" r="5" fill="#203a37"/><circle cx="114" cy="15" r="5" fill="#203a37"/>
+</g></defs>
+<g stroke="#83b6a5" fill="none" opacity=".46"><ellipse cx="470" cy="205" rx="490" ry="198"/><ellipse cx="470" cy="205" rx="420" ry="157"/><ellipse cx="470" cy="205" rx="344" ry="108"/><ellipse cx="470" cy="205" rx="280" ry="86"/></g>
+<use href="#fish" transform="translate(282 190) rotate(-29) scale(1.22)"/>
+<use href="#fish" transform="translate(630 236) rotate(157) scale(.96)"/>
+<use href="#fish" transform="translate(774 105) rotate(192) scale(.48)"/>
+</svg>
